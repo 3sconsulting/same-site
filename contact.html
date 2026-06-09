@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — SAME Tunisie</title>
+  <meta name="description" content="Contactez SAME Tunisie : 64 bis Rue Ibn Khaldoun, 1001 Tunis RP. Tél +216 71 330 095 / 71 330 164, Fax +216 71 347 764, email info@same.com.tn." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="nav__logo" href="index.html" aria-label="Accueil SAME Tunisie"><img src="assets/logo.svg" alt="SAME Tunisie" /></a>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav__links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="presentation.html">Présentation</a></li>
+        <li><a href="batiment.html">Bâtiment</a></li>
+        <li><a href="agricole.html">Agricole</a></li>
+        <li><a href="produits.html">Produits</a></li>
+        <li><a href="partenaires.html">Partenaires</a></li>
+        <li><a href="contact.html" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="pagehero">
+    <div class="container pagehero__inner">
+      <div class="crumbs"><a href="index.html">Accueil</a><span>/</span>Contact</div>
+      <h1>Nous contacter</h1>
+      <p>Une question, un besoin technique ou une demande de devis ? Notre équipe vous répond.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <h2>Coordonnées</h2>
+        <p>SAME — professionnel du matériel hydraulique pour le bâtiment et l'agriculture.</p>
+        <ul class="info-list">
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><b>Adresse</b><span>64 bis Rue Ibn Khaldoun, 1001 Tunis RP, Tunisie</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9Z"/></svg></span>
+            <div><b>Téléphone</b><span><a href="tel:+21671330095">+216 71 330 095</a> &nbsp;•&nbsp; <a href="tel:+21671330164">+216 71 330 164</a></span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg></span>
+            <div><b>Email</b><span><a href="mailto:info@same.com.tn">info@same.com.tn</a></span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v4M16 4v4M4 10h16"/></svg></span>
+            <div><b>Fax</b><span>+216 71 347 764</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>Horaires</b><span>Lun – Ven : 8h30 – 17h30 &nbsp;•&nbsp; Sam : 8h30 – 13h</span></div>
+          </li>
+        </ul>
+        <iframe class="map-embed" title="Localisation SAME Tunisie - Tunis"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=10.155%2C36.79%2C10.205%2C36.815&layer=mapnik&marker=36.8025%2C10.18"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <div class="reveal">
+        <form id="contactForm" class="form" novalidate>
+          <h2 style="margin-top:0">Envoyez-nous un message</h2>
+          <div id="formSuccess" class="form-success">Merci ! Votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.</div>
+          <div class="form__row">
+            <div class="field">
+              <label for="nom">Nom & prénom *</label>
+              <input type="text" id="nom" name="nom" required placeholder="Votre nom" />
+            </div>
+            <div class="field">
+              <label for="societe">Société</label>
+              <input type="text" id="societe" name="societe" placeholder="Nom de l'entreprise" />
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="vous@exemple.com" />
+            </div>
+            <div class="field">
+              <label for="tel">Téléphone</label>
+              <input type="tel" id="tel" name="tel" placeholder="+216 .." />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sujet">Sujet</label>
+            <select id="sujet" name="sujet">
+              <option>Demande de devis</option>
+              <option>Renseignement produit — Bâtiment</option>
+              <option>Renseignement produit — Agricole</option>
+              <option>Partenariat</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required placeholder="Décrivez votre besoin..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Envoyer le message</button>
+          <p class="form-note">* Champs obligatoires. Vos données ne sont utilisées que pour traiter votre demande.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><span class="footer__logo"><img src="assets/logo.svg" alt="SAME Tunisie" /></span><p>Professionnel du matériel hydraulique pour le bâtiment et l'agriculture en Tunisie, au Maghreb et en Afrique.</p></div>
+        <div><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="presentation.html">Présentation</a></li><li><a href="produits.html">Produits</a></li><li><a href="partenaires.html">Partenaires</a></li></ul></div>
+        <div><h4>Secteurs</h4><ul><li><a href="batiment.html">Bâtiment</a></li><li><a href="agricole.html">Agricole</a></li><li><a href="produits.html">Catalogue produits</a></li><li><a href="contact.html">Devis & contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>64 bis Rue Ibn Khaldoun,<br>1001 Tunis RP, Tunisie</li><li>Tél : <a href="tel:+21671330095">+216 71 330 095</a></li><li>Fax : +216 71 347 764</li><li><a href="mailto:info@same.com.tn">info@same.com.tn</a></li></ul></div>
+      </div>
+      <div class="footer__bottom"><span>© <span id="year">2026</span> SAME Tunisie. Tous droits réservés.</span><span>Matériel hydraulique • Bâtiment & Agricole</span></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
