@@ -1,0 +1,70 @@
+# =========================================================
+#  SAME TUNISIE — Déploiement GitLab CI/CD
+#  Site statique (HTML/CSS/JS) → VPS via SSH + rsync
+# =========================================================
+#
+#  Variables CI/CD à définir dans GitLab :
+#  Settings → CI/CD → Variables  (cochez "Masked", et "Protected"
+#  si le déploiement ne se fait que depuis une branche protégée)
+#
+#    SSH_PRIVATE_KEY   Clé privée SSH ayant accès au VPS (type "File" de préférence)
+#    VPS_HOST          IP ou domaine du serveur        (ex : 51.210.xx.xx)
+#    VPS_USER          Utilisateur SSH                  (ex : deploy ou www-data)
+#    VPS_PATH          Dossier web cible sur le VPS     (ex : /var/www/same)
+#    SSH_KNOWN_HOSTS   (optionnel) sortie de `ssh-keyscan VPS_HOST` — plus sûr
+# =========================================================
+
+stages:
+  - deploy
+
+deploy_vps:
+  stage: deploy
+  image: alpine:3.20
+  rules:
+    # Déploie uniquement quand on pousse sur main
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    # Option sûre : utiliser la variable SSH_KNOWN_HOSTS si elle est définie,
+    # sinon récupérer la clé de l'hôte automatiquement.
+    - |
+      if [ -n "$SSH_KNOWN_HOSTS" ]; then
+        echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      else
+        ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      fi
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - echo "Déploiement vers $VPS_USER@$VPS_HOST:$VPS_PATH"
+    - |
+      rsync -avz --delete \
+        --exclude '.git' \
+        --exclude '.gitlab-ci.yml' \
+        --exclude 'README.md' \
+        ./ "$VPS_USER@$VPS_HOST:$VPS_PATH/"
+    # Si nginx/apache a besoin d'un rechargement, décommentez (l'utilisateur
+    # SSH doit avoir le droit sudo correspondant) :
+    # - ssh "$VPS_USER@$VPS_HOST" "sudo systemctl reload nginx"
+  environment:
+    name: production
+    url: http://$VPS_HOST
+
+# ---------------------------------------------------------
+#  ALTERNATIVE — Hébergement gratuit via GitLab Pages
+#  (décommentez ce bloc si vous voulez aussi/plutôt Pages ;
+#   le site sera sur https://tunef.gitlab.io/same-site/)
+# ---------------------------------------------------------
+# pages:
+#   stage: deploy
+#   image: alpine:3.20
+#   script:
+#     - mkdir -p public
+#     - cp -r assets css js *.html public/
+#   artifacts:
+#     paths:
+#       - public
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
